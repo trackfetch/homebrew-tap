@@ -1,7 +1,6 @@
 class Trackfetch < Formula
   desc "Build an offline music library from a text list"
   homepage "https://github.com/trackfetch/trackfetch"
-  version "2.5.0"
   license "GPL-3.0-or-later"
 
   on_macos do
@@ -34,7 +33,7 @@ class Trackfetch < Formula
   end
 
   test do
-    assert_match "trackfetch 2.5.0", shell_output("#{bin}/trackfetch --version")
+    assert_match "trackfetch #{version}", shell_output("#{bin}/trackfetch --version")
     assert_match "usage: trackfetch", shell_output("#{bin}/trackfetch --help")
     %w[ffmpeg ffprobe deno yt-dlp].each do |tool|
       assert_predicate libexec/"tools"/tool, :exist?

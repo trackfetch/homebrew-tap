@@ -69,9 +69,6 @@ def main():
             sys.exit(f"trackfetch/trackfetch/{asset}: missing release asset or digest")
         text = bump(text, "trackfetch/trackfetch", asset, version, sums[asset])
 
-    text, count = re.subn(r'(?m)^  version "[^"\n]+"$', f'  version "{version.removeprefix("v")}"', text)
-    if count != 1:
-        sys.exit(f"expected one formula version, found {count}")
 
     if text == FORMULA.read_text():
         print("formula is already up to date")
