@@ -22,7 +22,7 @@ on macOS neither is `ffmpeg`.
 `pillow` is installed as a dependency so the Python image library used for
 cover-art resizing is always present.
 
-You'll also need Spotify API keys, [here's how to get them](https://github.com/trackfetch/trackfetch#spotify-credentials).
+The default iTunes metadata source needs no API key. Spotify credentials are optional and only needed when you select Spotify; see [Spotify credentials](https://github.com/trackfetch/trackfetch#spotify-credentials).
 
 ## Update
 
