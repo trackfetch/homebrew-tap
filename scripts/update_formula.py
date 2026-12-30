@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Bump Formula/trackfetch.rb to the latest trackfetch release and the latest
-prebuilt ffmpeg. Run from the repository root.
+"""Bump Formula/trackfetch.rb to the latest bundled trackfetch release.
+Run from the repository root.
 
     scripts/update_formula.py            # rewrite the formula in place
     GITHUB_TOKEN=... scripts/update_formula.py
@@ -16,15 +16,13 @@ import urllib.request
 
 FORMULA = pathlib.Path("Formula/trackfetch.rb")
 
-# repository -> asset names the formula pins
-DEPS = {
-    "eugeneware/ffmpeg-static": [
-        "ffmpeg-darwin-arm64.gz",
-        "ffmpeg-darwin-x64.gz",
-        "ffprobe-darwin-arm64.gz",
-        "ffprobe-darwin-x64.gz",
-    ],
-}
+# Each release archive contains trackfetch and its runtime tools.
+ASSETS = (
+    "trackfetch-macos-arm64.tar.gz",
+    "trackfetch-macos-x86_64.tar.gz",
+    "trackfetch-linux-arm64.tar.gz",
+    "trackfetch-linux-x86_64.tar.gz",
+)
 
 
 def api(path):
@@ -66,18 +64,11 @@ def main():
     text = FORMULA.read_text()
 
     version, sums = latest_release("trackfetch/trackfetch")
-    for asset in (
-        "trackfetch-macos-arm64",
-        "trackfetch-macos-x86_64",
-        "trackfetch-linux-arm64",
-        "trackfetch-linux-x86_64",
-    ):
+    for asset in ASSETS:
+        if asset not in sums:
+            sys.exit(f"trackfetch/trackfetch/{asset}: missing release asset or digest")
         text = bump(text, "trackfetch/trackfetch", asset, version, sums[asset])
 
-    for repo, assets in DEPS.items():
-        tag, sums = latest_release(repo)
-        for asset in assets:
-            text = bump(text, repo, asset, tag, sums[asset])
 
     if text == FORMULA.read_text():
         print("formula is already up to date")
