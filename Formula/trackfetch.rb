@@ -38,5 +38,9 @@ class Trackfetch < Formula
     %w[ffmpeg ffprobe deno yt-dlp].each do |tool|
       assert_predicate libexec/"tools"/tool, :exist?
     end
+    assert_match "ffmpeg version", shell_output("#{libexec}/tools/ffmpeg -version")
+    assert_match "ffprobe version", shell_output("#{libexec}/tools/ffprobe -version")
+    assert_match "deno", shell_output("#{libexec}/tools/deno --version")
+    assert_match(/\d+\.\d+/, shell_output("#{libexec}/tools/yt-dlp --version"))
   end
 end
